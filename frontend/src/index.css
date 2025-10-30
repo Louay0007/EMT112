@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: 'Merriweather', serif;
+  }
+}
+
+
+/* Responsive viewport fixes */
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  @media (max-width: 640px) {
+    html {
+      font-size: 14px; /* Slightly smaller for mobile readability */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 17px; /* Slightly larger for desktop screens */
+    }
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 18px; /* Optimal size for large screens */
+    }
+  }
+
+  body {
+    overflow-x: hidden; /* Prevent horizontal scroll issues */
+    width: 100vw;
+    min-height: 100vh;
+  }
+}
+
+/* Admin Surface: Light mode palette scoped override */
+@layer base {
+  .admin-surface {
+    /* Light background and text */
+    --background: 0 0% 100%; /* White */
+    --foreground: 222 47% 11%; /* slate-900 */
+
+    /* Cards and popovers */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Muted and borders */
+    --muted: 220 14% 96%; /* gray-100 */
+    --muted-foreground: 215 16% 47%; /* gray-500 */
+    --border: 220 13% 91%; /* gray-200 */
+    --input: 0 0% 100%;
+
+    /* Primary etc remain IEEE blue */
+    --primary: 200 100% 50%;
+    --primary-foreground: 200 100% 8%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --accent: 200 100% 40%;
+    --accent-foreground: 200 100% 8%;
+
+    /* Rings and radius */
+    --ring: 200 100% 50%;
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* IEEE Blue Dark Theme */
+    --background: 0 0% 100%; /* White */
+    --foreground: 222 47% 11%; /* Dark text (slate-900) */
+
+    --card: 0 0% 100%; /* White cards */
+    --card-foreground: 222 47% 11%; /* Dark text */
+
+    --popover: 0 0% 100%; /* White popovers */
+    --popover-foreground: 222 47% 11%; /* Dark text */
+
+    --primary: 200 100% 50%; /* IEEE blue - Pantone 3015C */
+    --primary-dark: 200 100% 40%; /* Darker IEEE blue */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+
+    --secondary: 220 14% 96%; /* Light gray secondary */
+    --secondary-foreground: 222 47% 11%; /* Dark text */
+
+    --muted: 220 14% 96%; /* Light gray muted */
+    --muted-foreground: 215 16% 47%; /* Medium gray text */
+
+    --accent: 200 100% 40%; /* IEEE blue accent */
+    --accent-foreground: 0 0% 100%; /* White text */
+
+    --destructive: 0 75% 60%; /* Red for errors */
+    --destructive-foreground: 0 0% 100%; /* White text */
+
+    --success: 142 76% 50%; /* Bright green for success */
+    --success-foreground: 0 0% 100%; /* White text */
+
+    --warning: 38 92% 60%; /* Bright orange for warnings */
+    --warning-foreground: 0 0% 100%; /* White text */
+
+    --border: 220 13% 91%; /* Light gray borders */
+    --input: 0 0% 100%; /* White inputs */
+    --ring: 200 100% 50%; /* IEEE blue focus rings */
+
+    --radius: 0.75rem;
+
+    /* IEEE Blue Gradients */
+    --gradient-primary: linear-gradient(135deg, #E6F2FF 0%, #FFFFFF 100%);
+    --gradient-secondary: linear-gradient(135deg, #F0F4F8 0%, #FFFFFF 100%);
+    --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(240,240,240,0.2) 100%);
+    --gradient-profile: linear-gradient(135deg, #0a1a2e 0%, #16213e 100%);
+    
+    /* Glass morphism with IEEE blue */
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(200, 200, 200, 0.4);
+    
+    /* IEEE Blue Shadows */
+    --shadow-glow: 0 8px 32px hsla(200 100% 30% / 0.1);
+    --shadow-soft: 0 4px 24px hsla(200 100% 20% / 0.05);
+    --shadow-card: 0 2px 10px -2px hsla(200 100% 20% / 0.05);
+    --shadow-elegant: 0 4px 20px -2px hsla(200 100% 30% / 0.08);
+
+    /* IEEE Blue Colors */
+    --ieee-blue: 200 100% 50%; /* IEEE blue - Pantone 3015C */
+    --ieee-light-blue: 200 100% 60%; /* Lighter IEEE blue */
+    --ieee-dark-blue: 200 100% 30%; /* Darker IEEE blue */
+    --ieee-blue-soft: 200 100% 45%; /* Soft IEEE blue */
+    --ieee-blue-light: 200 100% 55%; /* Light IEEE blue */
+    --ieee-blue-dark: 200 100% 25%; /* Dark IEEE blue */
+
+    /* Sidebar with IEEE theme */
+    --sidebar-background: 0 0% 100%; /* White */
+    --sidebar-foreground: 222 47% 11%; /* Dark text */
+    --sidebar-primary: 200 100% 50%; /* IEEE blue - Pantone 3015C */
+    --sidebar-primary-foreground: 0 0% 100%; /* White text */
+    --sidebar-accent: 220 14% 96%; /* Light gray */
+    --sidebar-accent-foreground: 222 47% 11%; /* Dark text */
+    --sidebar-border: 220 13% 91%; /* Light gray border */
+    --sidebar-ring: 200 100% 50%; /* IEEE blue focus ring */
+  }
+
+  
+
+
+
+
+
+
+
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Subtle grid background utilities for panels */
+  .pattern-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.08) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.08) 1px,
+        transparent 1px
+      );
+    background-size: 24px 24px;
+    background-position: -12px -12px;
+  }
+  .pattern-grid-dark {
+    background-image: linear-gradient(
+        to right,
+        rgba(30, 41, 59, 0.12) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(30, 41, 59, 0.12) 1px,
+        transparent 1px
+      );
+    background-size: 24px 24px;
+    background-position: -12px -12px;
+  }
+
+  /* Spotlight radial accent */
+  .spotlight {
+    position: relative;
+  }
+  .spotlight:before {
+    content: "";
+    position: absolute;
+    inset: auto auto 10% 10%;
+    width: 380px;
+    height: 380px;
+    pointer-events: none;
+    background: radial-gradient(closest-side, hsl(var(--primary) / 0.35), transparent);
+    filter: blur(6px);
+    transform: translateZ(0);
+  }
+  /* Gradient backgrounds */
+  .bg-gradient-primary { background-image: var(--gradient-primary); }
+  .bg-gradient-secondary { background-image: var(--gradient-secondary); }
+  .bg-gradient-dark { background-image: var(--gradient-dark); }
+  .bg-gradient-profile { background-image: linear-gradient(135deg, #ffffff 0%, #E6F2FF 100%); }
+  .bg-gradient-card { background-image: var(--gradient-card); }
+
+  /* Glass morphism */
+  .backdrop-blur-glass {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+  }
+
+  /* Shadows */
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-float { box-shadow: var(--shadow-float); }
+
+  /* Display font helper */
+  .font-display { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; }
+
+  /* Event headline/paragraph font */
+  .font-event { font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; font-weight: 600; font-style: normal; }
+
+  /* Animations */
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-glow { animation: glow 3s ease-in-out infinite; }
+  .animate-fade-in-up { animation: fade-in-up 0.6s ease-out both; }
+  .animate-scale-in { animation: scale-in 0.5s ease-out both; }
+  .animate-fade-in { animation: fade-in 0.5s ease-in-out; }
+  .animate-slide-in { animation: slide-in 0.3s ease-out; }
+  .animate-bounce-in { animation: bounce-in 0.6s ease-out; }
+  
+  /* Smooth transitions for all interactive elements */
+  .transition-smooth { transition: all 0.2s ease-in-out; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 0 hsl(var(--primary))); opacity: 0.9; }
+    50% { filter: drop-shadow(0 0 0.75rem hsl(var(--primary))); opacity: 1; }
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-in {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  @keyframes bounce-in {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+/* IEEE Blue Theme - Unified Color System */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* IEEE Blue Custom Utilities - Pantone 3015C */
+@layer utilities {
+  .bg-gradient-ieee {
+    background: linear-gradient(135deg, #00629B 0%, #004A7C 100%);
+  }
+
+  .bg-gradient-ieee-subtle {
+    background: linear-gradient(135deg, rgba(0, 98, 155, 0.1) 0%, rgba(230, 242, 255, 0.5) 100%);
+  }
+
+  .text-gradient-ieee {
+    background: linear-gradient(135deg, #00629B 0%, #004A7C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-ieee-glow {
+    box-shadow: 0 0 20px rgba(0, 98, 155, 0.3), 0 0 40px rgba(0, 98, 155, 0.1);
+  }
+
+  .border-gradient-ieee {
+    border: 1px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+      linear-gradient(135deg, #00629B 0%, #004A7C 100%) border-box;
+  }
+
+  /* Event Card Styles */
+  .card-premium {
+    @apply bg-white/95 backdrop-blur-sm border border-ieee-blue/20 rounded-2xl shadow-lg hover:shadow-ieee-blue/20 transition-all duration-500;
+  }
+
+  .tag-premium {
+    @apply px-3 py-1.5 bg-ieee-blue/10 text-ieee-blue text-xs rounded-full font-semibold border border-ieee-blue/20 hover:bg-ieee-blue/20 transition-colors;
+  }
+
+  /* Status Badge Styles */
+  .status-live {
+    @apply bg-green-500/90 text-white border-green-500/50;
+  }
+
+  .status-upcoming {
+    @apply bg-blue-500/90 text-white border-blue-500/50;
+  }
+
+  .status-ended {
+    @apply bg-gray-500/90 text-white border-gray-500/50;
+  }
+
+  .status-cancelled {
+    @apply bg-red-500/90 text-white border-red-500/50;
+  }
+
+  /* Event Card Image */
+  .event-card-image {
+    @apply w-full bg-gradient-to-br from-ieee-blue/5 to-ieee-blue/10 overflow-hidden;
+  }
+
+  /* Skeleton Loading */
+  .skeleton {
+    @apply bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 animate-pulse;
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+  }
+
+  @keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}

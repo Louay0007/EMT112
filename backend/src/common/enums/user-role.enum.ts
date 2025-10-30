@@ -1,0 +1,13 @@
+export enum UserRole {
+  ADMIN = 'ADMIN',
+  ORGANIZER = 'ORGANIZER',
+  SPEAKER = 'SPEAKER',
+  USER = 'USER'
+}
+
+export enum OrganizerRole {
+  CHAIR = 'CHAIR',
+  VICE_CHAIR = 'VICE_CHAIR',
+  GENERAL_SECRETARY = 'GENERAL_SECRETARY',
+  MEDIA_MANAGER = 'MEDIA_MANAGER'
+}
